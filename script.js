@@ -6,6 +6,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let scrollRevealObserver = null;
 
+  const footerEmailLink = document.querySelector(".footer-site-link");
+  if (footerEmailLink && window.matchMedia("(max-width: 820px)").matches) {
+    footerEmailLink.href = "mailto:info@narfafrica.org";
+    footerEmailLink.removeAttribute("target");
+    footerEmailLink.removeAttribute("rel");
+  }
+
   if (!prefersReducedMotion && "IntersectionObserver" in window) {
     const revealSelector = [
       ".home-hero-section",

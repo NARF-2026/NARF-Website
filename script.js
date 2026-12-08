@@ -190,27 +190,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  const homeConnectForm = document.getElementById("homeConnectForm");
-  const homeConnectStatus = document.getElementById("homeConnectStatus");
-  if (homeConnectForm && homeConnectStatus) {
-    homeConnectForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const fn = document.getElementById("hFirstName").value.trim();
-      const ln = document.getElementById("hLastName").value.trim();
-      const em = document.getElementById("hEmail").value.trim();
-
-      if (!fn || !ln || !em || !em.includes("@")) {
-        homeConnectStatus.textContent = "Please fill in First Name, Last Name, and a valid Email.";
-        homeConnectStatus.className = "form-status err";
-        return;
-      }
-
-      homeConnectStatus.textContent = `Thank you, ${fn} ${ln}! You're subscribed for NARF updates.`;
-      homeConnectStatus.className = "form-status ok";
-      homeConnectForm.reset();
-    });
-  }
-
   const involvedForm = document.getElementById("involvedForm");
   const involvedStatus = document.getElementById("involvedStatus");
   if (involvedForm && involvedStatus) {

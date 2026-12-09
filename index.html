@@ -200,8 +200,18 @@
       <!-- Connect With US -->
       <div class="section-block connect-section">
         <div class="team-photo-box">
-          <img src="./images/IMG-8.jpg" alt="Ngozi Arthur Richard Foundation team members" />
-          <img src="./images/IMG-35-slideshow.jpeg" alt="NARF team presenting an SDG banner" />
+          <figure class="connect-photo">
+            <button type="button" class="connect-photo-button" aria-label="View larger photo: Ngozi Arthur Richard Foundation team members">
+              <img src="./images/IMG-8.jpg" alt="Ngozi Arthur Richard Foundation team members" />
+              <span class="connect-photo-hint" aria-hidden="true">View photo</span>
+            </button>
+          </figure>
+          <figure class="connect-photo">
+            <button type="button" class="connect-photo-button" aria-label="View larger photo: NARF team presenting an SDG banner">
+              <img src="./images/IMG-35-slideshow.jpeg" alt="NARF team presenting an SDG banner" />
+              <span class="connect-photo-hint" aria-hidden="true">View photo</span>
+            </button>
+          </figure>
         </div>
       </div>
     </section>
@@ -573,6 +583,11 @@
     </section>
 
   </main>
+
+  <dialog class="connect-lightbox" id="connectPhotoDialog" aria-label="Expanded photo">
+    <button type="button" class="connect-lightbox-close" aria-label="Close enlarged photo">&times;</button>
+    <img class="connect-lightbox-image" alt="" />
+  </dialog>
 
   <footer class="site-footer">
     <div class="container footer-inner">

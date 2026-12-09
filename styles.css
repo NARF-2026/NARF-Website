@@ -1187,18 +1187,137 @@ h3 {
   margin-left: calc(50% - 50vw);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 0;
+  gap: 0;
   border-radius: 0;
   overflow: hidden;
   box-shadow: none;
   background: transparent;
 }
 
+.connect-section .connect-photo {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+}
+
+.connect-section .connect-photo-button {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.connect-section .connect-photo-button:focus-visible {
+  outline: 3px solid var(--color-white);
+  outline-offset: -6px;
+}
+
 .connect-section .team-photo-box img {
   display: block;
   width: 100%;
-  height: 70vh;
+  height: clamp(380px, 56vh, 640px);
   object-fit: cover;
+  object-position: center 42%;
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.connect-section .connect-photo:nth-child(2) img {
+  object-position: center 35%;
+}
+
+.connect-section .connect-photo-hint {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 999px;
+  background: rgba(20, 40, 32, 0.72);
+  color: var(--color-white);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.2;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+
+@media (hover: hover) {
+  .connect-section .connect-photo-button:hover .connect-photo-hint {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.connect-section .connect-photo-button:focus-visible .connect-photo-hint {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .connect-section .connect-photo-button:hover img {
+    transform: scale(1.035);
+  }
+}
+
+.connect-lightbox {
+  position: fixed;
+  inset: 0;
+  display: none;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  place-items: center;
+  padding: 3.5rem 1rem 1rem;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  color: var(--color-white);
+}
+
+.connect-lightbox[open] {
+  display: grid;
+}
+
+.connect-lightbox::backdrop {
+  background: rgba(7, 15, 12, 0.92);
+  backdrop-filter: blur(8px);
+}
+
+.connect-lightbox-image {
+  width: auto;
+  max-width: min(100%, 1200px);
+  height: auto;
+  max-height: 88vh;
+  object-fit: contain;
+}
+
+.connect-lightbox-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 50%;
+  background: rgba(20, 40, 32, 0.75);
+  color: var(--color-white);
+  font-size: 1.75rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.connect-lightbox-close:focus-visible {
+  outline: 3px solid var(--color-white);
+  outline-offset: 3px;
 }
 
 .connect-grid .form-container {
@@ -2268,6 +2387,11 @@ h3 {
     padding-bottom: 2.5rem;
   }
 
+  .green-mission-banner p {
+    margin-bottom: 0.75rem;
+    transform: translateY(-0.35rem);
+  }
+
   .section-block.connect-section {
     margin-top: 0;
     padding-top: 0;
@@ -2288,8 +2412,8 @@ h3 {
   }
 
   .connect-section .team-photo-box {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: 1fr;
     gap: 0;
     width: 100vw;
     margin-top: 0;
@@ -2687,6 +2811,15 @@ h3 {
 
   .impact-gallery-item img {
     transition: none;
+  }
+
+  .connect-section .team-photo-box img {
+    transition: none;
+  }
+
+  .connect-section .connect-photo-hint {
+    transition: none;
+    transform: none;
   }
 
   .pillar-box {

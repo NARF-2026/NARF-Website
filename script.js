@@ -13,6 +13,41 @@ document.addEventListener("DOMContentLoaded", () => {
     footerEmailLink.removeAttribute("rel");
   }
 
+  const photoDialog = document.getElementById("connectPhotoDialog");
+  const photoDialogImage = photoDialog?.querySelector(".connect-lightbox-image");
+  const photoDialogClose = photoDialog?.querySelector(".connect-lightbox-close");
+  let photoDialogTrigger = null;
+
+  if (photoDialog && photoDialogImage && photoDialogClose) {
+    document.querySelectorAll(".connect-photo-button").forEach((button) => {
+      button.addEventListener("click", () => {
+        const image = button.querySelector("img");
+        if (!image) return;
+
+        photoDialogTrigger = button;
+        photoDialogImage.src = image.currentSrc || image.src;
+        photoDialogImage.alt = image.alt;
+        photoDialog.showModal();
+        photoDialogClose.focus();
+      });
+    });
+
+    photoDialogClose.addEventListener("click", () => photoDialog.close());
+    photoDialog.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        photoDialog.close();
+      }
+    });
+    photoDialog.addEventListener("click", (event) => {
+      if (event.target === photoDialog) photoDialog.close();
+    });
+    photoDialog.addEventListener("close", () => {
+      photoDialogTrigger?.focus();
+      photoDialogTrigger = null;
+    });
+  }
+
   if (!prefersReducedMotion && "IntersectionObserver" in window) {
     const revealSelector = [
       ".home-hero-section",
@@ -25,6 +60,7 @@ document.addEventListener("DOMContentLoaded", () => {
       ".cards-grid-3 > .info-card",
       ".pillars-grid > .pillar-box",
       ".founder-wrap",
+      ".connect-section .connect-photo",
       ".impact-hero-inner",
       ".impact-section-heading",
       ".impact-gallery-heading",
@@ -51,7 +87,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     document.querySelectorAll(
-      ".cards-grid-2, .cards-grid-3, .pillars-grid, .news-grid, .impact-video-grid",
+      ".cards-grid-2, .cards-grid-3, .pillars-grid, .news-grid, .impact-video-grid, .connect-section .team-photo-box",
     ).forEach((group) => {
       Array.from(group.children).forEach((item, index) => {
         item.style.setProperty("--scroll-reveal-delay", `${Math.min(index * 90, 270)}ms`);

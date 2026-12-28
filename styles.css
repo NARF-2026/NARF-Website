@@ -1244,7 +1244,7 @@ h3 {
 
 .section-block.connect-section {
   width: 100%;
-  margin-top: 12px;
+  margin-top: 4px;
   padding: 0;
   overflow: hidden;
 }
@@ -2461,7 +2461,7 @@ h3 {
   }
 
   .section-block.connect-section {
-    margin-top: 8px;
+    margin-top: 2px;
     padding-top: 0;
   }
 

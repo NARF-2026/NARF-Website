@@ -163,7 +163,7 @@ ul {
   padding: 0.62rem 1.05rem;
   border-radius: 999px;
   color: var(--color-white);
-  background-color: var(--color-green);
+  background-color: var(--color-teal);
   font-weight: 600;
   transition: background-color var(--transition), transform var(--transition);
 }
@@ -175,7 +175,7 @@ ul {
 .desktop-nav .nav-link[data-route="involved"]:hover,
 .desktop-nav .nav-link[data-route="involved"].active {
   color: var(--color-white);
-  background-color: var(--color-green-dark);
+  background-color: var(--color-teal-dark);
 }
 
 .desktop-nav .nav-link[data-route="involved"]:hover {
@@ -183,7 +183,7 @@ ul {
 }
 
 .desktop-nav .nav-link[data-route="involved"]:focus-visible {
-  outline: 3px solid rgba(46, 155, 78, 0.35);
+  outline: 3px solid rgba(30, 94, 75, 0.4);
   outline-offset: 3px;
 }
 
@@ -886,7 +886,7 @@ h3 {
 
 .pillars-section {
   padding: 2.5rem 0;
-  background: linear-gradient(125deg, #1f6845 0%, #28724b 72%, #226c46 100%);
+  background: linear-gradient(125deg, #124c33 0%, #195638 72%, #155032 100%);
 }
 
 .pillars-section::after {
@@ -1129,7 +1129,7 @@ h3 {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: linear-gradient(125deg, #1f6845 0%, #28724b 72%, #226c46 100%);
+  background: linear-gradient(125deg, #124c33 0%, #195638 72%, #155032 100%);
   color: var(--color-white);
   padding: clamp(2.75rem, 4.5vw, 4rem) 1.5rem;
   text-align: center;

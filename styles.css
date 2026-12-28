@@ -1132,8 +1132,8 @@ h3 {
   isolation: isolate;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 50% -70%, rgba(181, 224, 139, 0.38), transparent 68%),
-    linear-gradient(118deg, #237a3d 0%, #2e9b4e 48%, #237a3d 100%);
+    radial-gradient(ellipse at 86% 0, rgba(123, 174, 77, 0.2), transparent 34%),
+    linear-gradient(125deg, #24684f 0%, #32775a 72%, #2a704f 100%);
   color: var(--color-white);
   padding: clamp(2.75rem, 4.5vw, 4rem) 1.5rem;
   text-align: center;
